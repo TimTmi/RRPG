@@ -1,0 +1,1520 @@
+[gd_scene load_steps=161 format=2]
+
+[ext_resource path="res://Enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://18_midnight_spritesheet.png" type="Texture" id=2]
+[ext_resource path="res://HP.tres" type="StyleBox" id=3]
+[ext_resource path="res://Frame.tres" type="StyleBox" id=4]
+[ext_resource path="res://Info.gd" type="Script" id=5]
+[ext_resource path="res://Battle.gd" type="Script" id=6]
+[ext_resource path="res://Player.gd" type="Script" id=7]
+[ext_resource path="res://PlayerState.gd" type="Script" id=8]
+[ext_resource path="res://EnemyHP.gd" type="Script" id=9]
+[ext_resource path="res://Theme.tres" type="Theme" id=10]
+[ext_resource path="res://13_vortex_spritesheet.png" type="Texture" id=11]
+[ext_resource path="res://MP.tres" type="StyleBox" id=12]
+[ext_resource path="res://Desc.gd" type="Script" id=13]
+[ext_resource path="res://Pause.png" type="Texture" id=14]
+[ext_resource path="res://Cogwheel2.png" type="Texture" id=15]
+[ext_resource path="res://MobileRPG Resources/Images/Profile.png" type="Texture" id=16]
+[ext_resource path="res://Fire.png" type="Texture" id=17]
+[ext_resource path="res://Poison.png" type="Texture" id=18]
+[ext_resource path="res://Info.png" type="Texture" id=19]
+[ext_resource path="res://Stun.png" type="Texture" id=20]
+[ext_resource path="res://DynamicFontx2.tres" type="DynamicFont" id=21]
+[ext_resource path="res://ButtonNormal.tres" type="StyleBox" id=22]
+[ext_resource path="res://SpellInfo.gd" type="Script" id=23]
+[ext_resource path="res://Grabber.tres" type="StyleBox" id=24]
+[ext_resource path="res://Empty.tres" type="StyleBox" id=25]
+[ext_resource path="res://GrabberHover.tres" type="StyleBox" id=26]
+[ext_resource path="res://UI.gd" type="Script" id=27]
+[ext_resource path="res://Weaken.png" type="Texture" id=28]
+[ext_resource path="res://Heal.png" type="Texture" id=29]
+[ext_resource path="res://ButtonHover.tres" type="StyleBox" id=30]
+[ext_resource path="res://Rage.png" type="Texture" id=31]
+[ext_resource path="res://ShieldEffect.png" type="Texture" id=32]
+[ext_resource path="res://MPRegen.png" type="Texture" id=33]
+[ext_resource path="res://SwordIcon.png" type="Texture" id=34]
+[ext_resource path="res://Freeze.png" type="Texture" id=35]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 2 )
+region = Rect2( 100, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 2 )
+region = Rect2( 200, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 2 )
+region = Rect2( 300, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 2 )
+region = Rect2( 400, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 2 )
+region = Rect2( 500, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=7]
+atlas = ExtResource( 2 )
+region = Rect2( 600, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=8]
+atlas = ExtResource( 2 )
+region = Rect2( 700, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=9]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=10]
+atlas = ExtResource( 2 )
+region = Rect2( 100, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=11]
+atlas = ExtResource( 2 )
+region = Rect2( 200, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=12]
+atlas = ExtResource( 2 )
+region = Rect2( 300, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=13]
+atlas = ExtResource( 2 )
+region = Rect2( 400, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=14]
+atlas = ExtResource( 2 )
+region = Rect2( 500, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=15]
+atlas = ExtResource( 2 )
+region = Rect2( 600, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=16]
+atlas = ExtResource( 2 )
+region = Rect2( 700, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=17]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=18]
+atlas = ExtResource( 2 )
+region = Rect2( 100, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=19]
+atlas = ExtResource( 2 )
+region = Rect2( 200, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=20]
+atlas = ExtResource( 2 )
+region = Rect2( 300, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=21]
+atlas = ExtResource( 2 )
+region = Rect2( 400, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=22]
+atlas = ExtResource( 2 )
+region = Rect2( 500, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=23]
+atlas = ExtResource( 2 )
+region = Rect2( 600, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=24]
+atlas = ExtResource( 2 )
+region = Rect2( 700, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=25]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=26]
+atlas = ExtResource( 2 )
+region = Rect2( 100, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=27]
+atlas = ExtResource( 2 )
+region = Rect2( 200, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=28]
+atlas = ExtResource( 2 )
+region = Rect2( 300, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=29]
+atlas = ExtResource( 2 )
+region = Rect2( 400, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=30]
+atlas = ExtResource( 2 )
+region = Rect2( 500, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=31]
+atlas = ExtResource( 2 )
+region = Rect2( 600, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=32]
+atlas = ExtResource( 2 )
+region = Rect2( 700, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=33]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=34]
+atlas = ExtResource( 2 )
+region = Rect2( 100, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=35]
+atlas = ExtResource( 2 )
+region = Rect2( 200, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=36]
+atlas = ExtResource( 2 )
+region = Rect2( 300, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=37]
+atlas = ExtResource( 2 )
+region = Rect2( 400, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=38]
+atlas = ExtResource( 2 )
+region = Rect2( 500, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=39]
+atlas = ExtResource( 2 )
+region = Rect2( 600, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=40]
+atlas = ExtResource( 2 )
+region = Rect2( 700, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=41]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=42]
+atlas = ExtResource( 2 )
+region = Rect2( 100, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=43]
+atlas = ExtResource( 2 )
+region = Rect2( 200, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=44]
+atlas = ExtResource( 2 )
+region = Rect2( 300, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=45]
+atlas = ExtResource( 2 )
+region = Rect2( 400, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=46]
+atlas = ExtResource( 2 )
+region = Rect2( 500, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=47]
+atlas = ExtResource( 2 )
+region = Rect2( 600, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=48]
+atlas = ExtResource( 2 )
+region = Rect2( 700, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=49]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=50]
+atlas = ExtResource( 2 )
+region = Rect2( 100, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=51]
+atlas = ExtResource( 2 )
+region = Rect2( 200, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=52]
+atlas = ExtResource( 2 )
+region = Rect2( 300, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=53]
+atlas = ExtResource( 2 )
+region = Rect2( 400, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=54]
+atlas = ExtResource( 2 )
+region = Rect2( 500, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=55]
+atlas = ExtResource( 2 )
+region = Rect2( 600, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=56]
+atlas = ExtResource( 2 )
+region = Rect2( 700, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=57]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 700, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=58]
+atlas = ExtResource( 2 )
+region = Rect2( 100, 700, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=59]
+atlas = ExtResource( 2 )
+region = Rect2( 200, 700, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=60]
+atlas = ExtResource( 2 )
+region = Rect2( 300, 700, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=61]
+atlas = ExtResource( 2 )
+region = Rect2( 400, 700, 100, 100 )
+
+[sub_resource type="SpriteFrames" id=62]
+animations = [ {
+"frames": [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ), SubResource( 4 ), SubResource( 5 ), SubResource( 6 ), SubResource( 7 ), SubResource( 8 ), SubResource( 9 ), SubResource( 10 ), SubResource( 11 ), SubResource( 12 ), SubResource( 13 ), SubResource( 14 ), SubResource( 15 ), SubResource( 16 ), SubResource( 17 ), SubResource( 18 ), SubResource( 19 ), SubResource( 20 ), SubResource( 21 ), SubResource( 22 ), SubResource( 23 ), SubResource( 24 ), SubResource( 25 ), SubResource( 26 ), SubResource( 27 ), SubResource( 28 ), SubResource( 29 ), SubResource( 30 ), SubResource( 31 ), SubResource( 32 ), SubResource( 33 ), SubResource( 34 ), SubResource( 35 ), SubResource( 36 ), SubResource( 37 ), SubResource( 38 ), SubResource( 39 ), SubResource( 40 ), SubResource( 41 ), SubResource( 42 ), SubResource( 43 ), SubResource( 44 ), SubResource( 45 ), SubResource( 46 ), SubResource( 47 ), SubResource( 48 ), SubResource( 49 ), SubResource( 50 ), SubResource( 51 ), SubResource( 52 ), SubResource( 53 ), SubResource( 54 ), SubResource( 55 ), SubResource( 56 ), SubResource( 57 ), SubResource( 58 ), SubResource( 59 ), SubResource( 60 ), SubResource( 61 ) ],
+"loop": true,
+"name": "Midnight",
+"speed": 13.0
+} ]
+
+[sub_resource type="AtlasTexture" id=63]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=64]
+atlas = ExtResource( 11 )
+region = Rect2( 100, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=65]
+atlas = ExtResource( 11 )
+region = Rect2( 200, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=66]
+atlas = ExtResource( 11 )
+region = Rect2( 300, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=67]
+atlas = ExtResource( 11 )
+region = Rect2( 400, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=68]
+atlas = ExtResource( 11 )
+region = Rect2( 500, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=69]
+atlas = ExtResource( 11 )
+region = Rect2( 600, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=70]
+atlas = ExtResource( 11 )
+region = Rect2( 700, 0, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=71]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=72]
+atlas = ExtResource( 11 )
+region = Rect2( 100, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=73]
+atlas = ExtResource( 11 )
+region = Rect2( 200, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=74]
+atlas = ExtResource( 11 )
+region = Rect2( 300, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=75]
+atlas = ExtResource( 11 )
+region = Rect2( 400, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=76]
+atlas = ExtResource( 11 )
+region = Rect2( 500, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=77]
+atlas = ExtResource( 11 )
+region = Rect2( 600, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=78]
+atlas = ExtResource( 11 )
+region = Rect2( 700, 100, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=79]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=80]
+atlas = ExtResource( 11 )
+region = Rect2( 100, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=81]
+atlas = ExtResource( 11 )
+region = Rect2( 200, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=82]
+atlas = ExtResource( 11 )
+region = Rect2( 300, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=83]
+atlas = ExtResource( 11 )
+region = Rect2( 400, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=84]
+atlas = ExtResource( 11 )
+region = Rect2( 500, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=85]
+atlas = ExtResource( 11 )
+region = Rect2( 600, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=86]
+atlas = ExtResource( 11 )
+region = Rect2( 700, 200, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=87]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=88]
+atlas = ExtResource( 11 )
+region = Rect2( 100, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=89]
+atlas = ExtResource( 11 )
+region = Rect2( 200, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=90]
+atlas = ExtResource( 11 )
+region = Rect2( 300, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=91]
+atlas = ExtResource( 11 )
+region = Rect2( 400, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=92]
+atlas = ExtResource( 11 )
+region = Rect2( 500, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=93]
+atlas = ExtResource( 11 )
+region = Rect2( 600, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=94]
+atlas = ExtResource( 11 )
+region = Rect2( 700, 300, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=95]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=96]
+atlas = ExtResource( 11 )
+region = Rect2( 100, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=97]
+atlas = ExtResource( 11 )
+region = Rect2( 200, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=98]
+atlas = ExtResource( 11 )
+region = Rect2( 300, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=99]
+atlas = ExtResource( 11 )
+region = Rect2( 400, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=100]
+atlas = ExtResource( 11 )
+region = Rect2( 500, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=101]
+atlas = ExtResource( 11 )
+region = Rect2( 600, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=102]
+atlas = ExtResource( 11 )
+region = Rect2( 700, 400, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=103]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=104]
+atlas = ExtResource( 11 )
+region = Rect2( 100, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=105]
+atlas = ExtResource( 11 )
+region = Rect2( 200, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=106]
+atlas = ExtResource( 11 )
+region = Rect2( 300, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=107]
+atlas = ExtResource( 11 )
+region = Rect2( 400, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=108]
+atlas = ExtResource( 11 )
+region = Rect2( 500, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=109]
+atlas = ExtResource( 11 )
+region = Rect2( 600, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=110]
+atlas = ExtResource( 11 )
+region = Rect2( 700, 500, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=111]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=112]
+atlas = ExtResource( 11 )
+region = Rect2( 100, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=113]
+atlas = ExtResource( 11 )
+region = Rect2( 200, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=114]
+atlas = ExtResource( 11 )
+region = Rect2( 300, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=115]
+atlas = ExtResource( 11 )
+region = Rect2( 400, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=116]
+atlas = ExtResource( 11 )
+region = Rect2( 500, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=117]
+atlas = ExtResource( 11 )
+region = Rect2( 600, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=118]
+atlas = ExtResource( 11 )
+region = Rect2( 700, 600, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=119]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 700, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=120]
+atlas = ExtResource( 11 )
+region = Rect2( 100, 700, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=121]
+atlas = ExtResource( 11 )
+region = Rect2( 200, 700, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=122]
+atlas = ExtResource( 11 )
+region = Rect2( 300, 700, 100, 100 )
+
+[sub_resource type="AtlasTexture" id=123]
+atlas = ExtResource( 11 )
+region = Rect2( 400, 700, 100, 100 )
+
+[sub_resource type="SpriteFrames" id=124]
+animations = [ {
+"frames": [ SubResource( 63 ), SubResource( 64 ), SubResource( 65 ), SubResource( 66 ), SubResource( 67 ), SubResource( 68 ), SubResource( 69 ), SubResource( 70 ), SubResource( 71 ), SubResource( 72 ), SubResource( 73 ), SubResource( 74 ), SubResource( 75 ), SubResource( 76 ), SubResource( 77 ), SubResource( 78 ), SubResource( 79 ), SubResource( 80 ), SubResource( 81 ), SubResource( 82 ), SubResource( 83 ), SubResource( 84 ), SubResource( 85 ), SubResource( 86 ), SubResource( 87 ), SubResource( 88 ), SubResource( 89 ), SubResource( 90 ), SubResource( 91 ), SubResource( 92 ), SubResource( 93 ), SubResource( 94 ), SubResource( 95 ), SubResource( 96 ), SubResource( 97 ), SubResource( 98 ), SubResource( 99 ), SubResource( 100 ), SubResource( 101 ), SubResource( 102 ), SubResource( 103 ), SubResource( 104 ), SubResource( 105 ), SubResource( 106 ), SubResource( 107 ), SubResource( 108 ), SubResource( 109 ), SubResource( 110 ), SubResource( 111 ), SubResource( 112 ), SubResource( 113 ), SubResource( 114 ), SubResource( 115 ), SubResource( 116 ), SubResource( 117 ), SubResource( 118 ), SubResource( 119 ), SubResource( 120 ), SubResource( 121 ), SubResource( 122 ), SubResource( 123 ) ],
+"loop": true,
+"name": "Vortex",
+"speed": 13.0
+} ]
+
+[sub_resource type="Animation" id=125]
+resource_name = "Heal"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Background:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ), Color( 0, 1, 0.509804, 1 ), Color( 0, 0, 0, 1 ) ]
+}
+
+[node name="Battle" type="Node2D"]
+script = ExtResource( 6 )
+
+[node name="Background" type="Polygon2D" parent="."]
+scale = Vector2( 1.02273, 0.266667 )
+color = Color( 0, 0, 0, 1 )
+polygon = PoolVector2Array( 0, 0, 88, 0, 88, 600, 40, 600, 0, 600 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Player" type="Node2D" parent="."]
+script = ExtResource( 7 )
+
+[node name="Enemy" parent="." instance=ExtResource( 1 )]
+position = Vector2( 45, 40 )
+
+[node name="UI" type="Control" parent="."]
+margin_right = 90.0
+margin_bottom = 160.0
+script = ExtResource( 27 )
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Actions" type="VBoxContainer" parent="UI"]
+margin_left = 50.0
+margin_top = 78.0
+margin_right = 89.0
+margin_bottom = 116.0
+custom_constants/separation = 1
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Attack" type="Button" parent="UI/Actions"]
+margin_right = 39.0
+margin_bottom = 12.0
+rect_min_size = Vector2( 36, 12 )
+theme = ExtResource( 10 )
+text = "Attack"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Defend" type="Button" parent="UI/Actions"]
+margin_top = 13.0
+margin_right = 39.0
+margin_bottom = 25.0
+rect_min_size = Vector2( 36, 12 )
+theme = ExtResource( 10 )
+text = "Defend"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Magic" type="Button" parent="UI/Actions"]
+margin_top = 26.0
+margin_right = 39.0
+margin_bottom = 38.0
+rect_min_size = Vector2( 36, 12 )
+theme = ExtResource( 10 )
+text = "Magic"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="EnemyHP" type="Node2D" parent="UI"]
+position = Vector2( 45, 4 )
+script = ExtResource( 9 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="Bar" type="Panel" parent="UI/EnemyHP"]
+margin_left = -43.0
+margin_top = -2.0
+margin_right = 43.0
+margin_bottom = 2.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Frame" type="Panel" parent="UI/EnemyHP"]
+margin_left = -44.0
+margin_top = -3.0
+margin_right = 44.0
+margin_bottom = 3.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Bars" type="Node2D" parent="UI"]
+position = Vector2( 45, 121 )
+script = ExtResource( 8 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="HP" type="Panel" parent="UI/Bars"]
+margin_left = -43.0
+margin_top = -2.0
+margin_right = 43.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="MP" type="Panel" parent="UI/Bars"]
+margin_left = -43.0
+margin_right = 43.0
+margin_bottom = 2.0
+custom_styles/panel = ExtResource( 12 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Frame" type="Panel" parent="UI/Bars"]
+margin_left = -44.0
+margin_top = -3.0
+margin_right = 44.0
+margin_bottom = 3.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="DescPanel" type="Panel" parent="UI"]
+margin_left = -2.0
+margin_top = 126.0
+margin_right = 92.0
+margin_bottom = 162.0
+theme = ExtResource( 10 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true,
+"_edit_use_anchors_": false,
+"_editor_description_": ""
+}
+
+[node name="Desc" type="Label" parent="UI/DescPanel"]
+margin_left = 2.0
+margin_right = 92.0
+margin_bottom = 36.0
+text = "Magic : deal 13 dmg
+Apply ???
+-6 MP"
+autowrap = true
+script = ExtResource( 13 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Box" type="Panel" parent="UI"]
+margin_left = 1.0
+margin_top = 78.0
+margin_right = 40.0
+margin_bottom = 116.0
+theme = ExtResource( 10 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true,
+"_edit_use_anchors_": false,
+"_editor_description_": ""
+}
+
+[node name="Info" type="Label" parent="UI/Box"]
+margin_left = -1.0
+margin_top = -2.0
+margin_right = 39.0
+margin_bottom = 42.0
+text = "Tmi
+Level ??
+"
+script = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Pause" type="Button" parent="UI/Box"]
+margin_left = 5.0
+margin_top = 23.0
+margin_right = 17.0
+margin_bottom = 35.0
+icon = ExtResource( 14 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Settings" type="Button" parent="UI/Box"]
+margin_left = 22.0
+margin_top = 23.0
+margin_right = 34.0
+margin_bottom = 35.0
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Cogwheel" type="Sprite" parent="UI/Box/Settings"]
+position = Vector2( 6, 6 )
+scale = Vector2( 0.625, 0.625 )
+texture = ExtResource( 15 )
+
+[node name="ProfileButton" type="Button" parent="UI"]
+margin_left = 77.0
+margin_top = 64.0
+margin_right = 89.0
+margin_bottom = 76.0
+theme = ExtResource( 10 )
+icon = ExtResource( 16 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Effects" type="HBoxContainer" parent="UI"]
+margin_left = 1.0
+margin_top = 8.0
+margin_right = 89.0
+margin_bottom = 20.0
+custom_constants/separation = 1
+alignment = 2
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Regen" type="Button" parent="UI/Effects"]
+visible = false
+margin_left = 76.0
+margin_right = 88.0
+margin_bottom = 12.0
+theme = ExtResource( 10 )
+custom_styles/pressed = ExtResource( 30 )
+icon = ExtResource( 29 )
+
+[node name="Burn" type="Button" parent="UI/Effects"]
+visible = false
+margin_left = 76.0
+margin_right = 88.0
+margin_bottom = 12.0
+theme = ExtResource( 10 )
+custom_styles/pressed = ExtResource( 30 )
+icon = ExtResource( 17 )
+
+[node name="Poison" type="Button" parent="UI/Effects"]
+visible = false
+margin_left = 76.0
+margin_right = 88.0
+margin_bottom = 12.0
+theme = ExtResource( 10 )
+custom_styles/pressed = ExtResource( 30 )
+icon = ExtResource( 18 )
+
+[node name="Stun" type="Button" parent="UI/Effects"]
+visible = false
+margin_left = 76.0
+margin_right = 88.0
+margin_bottom = 12.0
+theme = ExtResource( 10 )
+custom_styles/pressed = ExtResource( 30 )
+icon = ExtResource( 20 )
+
+[node name="Weak" type="Button" parent="UI/Effects"]
+visible = false
+margin_left = 76.0
+margin_right = 88.0
+margin_bottom = 14.0
+theme = ExtResource( 10 )
+custom_styles/pressed = ExtResource( 30 )
+icon = ExtResource( 28 )
+
+[node name="Frozen" type="Button" parent="UI/Effects"]
+visible = false
+margin_left = 76.0
+margin_right = 88.0
+margin_bottom = 13.0
+theme = ExtResource( 10 )
+icon = ExtResource( 35 )
+
+[node name="Effects2" type="HBoxContainer" parent="UI"]
+margin_left = 1.0
+margin_top = 64.0
+margin_right = 70.0
+margin_bottom = 77.0
+custom_constants/separation = 1
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Shield" type="Button" parent="UI/Effects2"]
+visible = false
+margin_right = 12.0
+margin_bottom = 13.0
+theme = ExtResource( 10 )
+icon = ExtResource( 32 )
+
+[node name="Regen" type="Button" parent="UI/Effects2"]
+visible = false
+margin_right = 12.0
+margin_bottom = 13.0
+theme = ExtResource( 10 )
+icon = ExtResource( 29 )
+
+[node name="Rage" type="Button" parent="UI/Effects2"]
+visible = false
+margin_right = 12.0
+margin_bottom = 13.0
+theme = ExtResource( 10 )
+icon = ExtResource( 31 )
+
+[node name="Boosts" type="HBoxContainer" parent="UI"]
+margin_left = 1.0
+margin_top = 50.0
+margin_right = 52.0
+margin_bottom = 63.0
+custom_constants/separation = 1
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Attack" type="Button" parent="UI/Boosts"]
+visible = false
+margin_right = 12.0
+margin_bottom = 13.0
+theme = ExtResource( 10 )
+icon = ExtResource( 34 )
+
+[node name="Defense" type="Button" parent="UI/Boosts"]
+visible = false
+margin_left = 13.0
+margin_right = 25.0
+margin_bottom = 13.0
+theme = ExtResource( 10 )
+icon = ExtResource( 32 )
+
+[node name="HPRegen" type="Button" parent="UI/Boosts"]
+visible = false
+margin_left = 26.0
+margin_right = 38.0
+margin_bottom = 13.0
+theme = ExtResource( 10 )
+icon = ExtResource( 29 )
+
+[node name="MPRegen" type="Button" parent="UI/Boosts"]
+visible = false
+margin_left = 39.0
+margin_right = 51.0
+margin_bottom = 13.0
+theme = ExtResource( 10 )
+icon = ExtResource( 33 )
+
+[node name="Victory" type="Node2D" parent="UI"]
+visible = false
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="Screen" type="Polygon2D" parent="UI/Victory"]
+scale = Vector2( 1.02273, 0.266667 )
+color = Color( 0, 0, 0, 1 )
+polygon = PoolVector2Array( 0, 0, 88, 0, 88, 600, 40, 600, 0, 600 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="UI/Victory"]
+position = Vector2( 45, 72 )
+scale = Vector2( 2, 2 )
+frames = SubResource( 62 )
+animation = "Midnight"
+frame = 53
+playing = true
+
+[node name="Victory" type="Button" parent="UI/Victory"]
+margin_left = 24.0
+margin_top = 126.0
+margin_right = 66.0
+margin_bottom = 144.0
+rect_min_size = Vector2( 36, 12 )
+theme = ExtResource( 10 )
+text = "Continue"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Shop" type="Button" parent="UI/Victory"]
+margin_left = 24.0
+margin_top = 102.0
+margin_right = 66.0
+margin_bottom = 120.0
+rect_min_size = Vector2( 36, 12 )
+theme = ExtResource( 10 )
+text = "Shop"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="UI/Victory"]
+margin_top = 12.0
+margin_right = 90.0
+margin_bottom = 30.0
+text = "Victory"
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Gold" type="Label" parent="UI/Victory"]
+margin_left = 10.0
+margin_top = 147.0
+margin_right = 80.0
+margin_bottom = 157.0
+text = "Gold : 1300"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Defeat" type="Node2D" parent="UI"]
+visible = false
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="Screen" type="Polygon2D" parent="UI/Defeat"]
+scale = Vector2( 1.02273, 0.266667 )
+color = Color( 0, 0, 0, 1 )
+polygon = PoolVector2Array( 0, 0, 88, 0, 88, 600, 40, 600, 0, 600 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="UI/Defeat"]
+position = Vector2( 45, 72 )
+scale = Vector2( 2, 2 )
+frames = SubResource( 124 )
+animation = "Vortex"
+frame = 36
+playing = true
+
+[node name="Defeat" type="Button" parent="UI/Defeat"]
+margin_left = 24.0
+margin_top = 102.0
+margin_right = 66.0
+margin_bottom = 120.0
+rect_min_size = Vector2( 36, 12 )
+theme = ExtResource( 10 )
+text = "Aw..."
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Game Over" type="Label" parent="UI/Defeat"]
+margin_top = 12.0
+margin_right = 90.0
+margin_bottom = 30.0
+text = "Game Over"
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Score" type="Label" parent="UI/Defeat"]
+margin_top = 126.0
+margin_right = 90.0
+margin_bottom = 144.0
+text = "Score : 130"
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Pause" type="Node2D" parent="UI"]
+visible = false
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="Screen" type="Polygon2D" parent="UI/Pause"]
+scale = Vector2( 1.02273, 0.266667 )
+color = Color( 0, 0, 0, 1 )
+polygon = PoolVector2Array( 0, 0, 88, 0, 88, 600, 40, 600, 0, 600 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Label" type="Label" parent="UI/Pause"]
+margin_top = 12.0
+margin_right = 90.0
+margin_bottom = 30.0
+text = "Paused"
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Resume" type="Button" parent="UI/Pause"]
+margin_left = 24.0
+margin_top = 78.0
+margin_right = 66.0
+margin_bottom = 96.0
+theme = ExtResource( 10 )
+text = "Resume"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Exit" type="Button" parent="UI/Pause"]
+margin_left = 24.0
+margin_top = 126.0
+margin_right = 66.0
+margin_bottom = 144.0
+theme = ExtResource( 10 )
+text = "Exit"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Menu" type="Button" parent="UI/Pause"]
+margin_left = 24.0
+margin_top = 102.0
+margin_right = 66.0
+margin_bottom = 120.0
+theme = ExtResource( 10 )
+text = "Menu"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Settings" type="Node2D" parent="UI"]
+visible = false
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="Screen" type="Polygon2D" parent="UI/Settings"]
+scale = Vector2( 1.02273, 0.266667 )
+color = Color( 0, 0, 0, 1 )
+polygon = PoolVector2Array( 0, 0, 88, 0, 88, 600, 40, 600, 0, 600 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Settings" type="Label" parent="UI/Settings"]
+margin_top = 10.0
+margin_right = 90.0
+margin_bottom = 20.0
+text = "Settings"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Game Speed" type="Label" parent="UI/Settings"]
+margin_top = 80.0
+margin_right = 90.0
+margin_bottom = 90.0
+text = "Game Speed"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Music" type="Label" parent="UI/Settings"]
+margin_top = 120.0
+margin_right = 30.0
+margin_bottom = 130.0
+text = "Music"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SFX" type="Label" parent="UI/Settings"]
+margin_top = 140.0
+margin_right = 30.0
+margin_bottom = 150.0
+text = "SFX"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Resume" type="Button" parent="UI/Settings"]
+margin_left = 20.0
+margin_top = 40.0
+margin_right = 70.0
+margin_bottom = 60.0
+theme = ExtResource( 10 )
+text = "Resume"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Speed" type="Button" parent="UI/Settings"]
+margin_left = 24.0
+margin_top = 90.0
+margin_right = 66.0
+margin_bottom = 108.0
+theme = ExtResource( 10 )
+text = "Medium"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="MusicSlider" type="HSlider" parent="UI/Settings"]
+margin_left = 30.0
+margin_top = 120.0
+margin_right = 80.0
+margin_bottom = 130.0
+theme = ExtResource( 10 )
+min_value = -80.0
+max_value = 0.0
+value = -6.0
+ticks_on_borders = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SFXSlider" type="HSlider" parent="UI/Settings"]
+margin_left = 30.0
+margin_top = 140.0
+margin_right = 80.0
+margin_bottom = 150.0
+theme = ExtResource( 10 )
+min_value = -80.0
+max_value = 0.0
+value = -6.0
+ticks_on_borders = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Profile" type="Node2D" parent="UI"]
+visible = false
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="Screen" type="Polygon2D" parent="UI/Profile"]
+scale = Vector2( 1.02273, 0.266667 )
+color = Color( 0, 0, 0, 1 )
+polygon = PoolVector2Array( 0, 0, 88, 0, 88, 600, 40, 600, 0, 600 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Profile" type="Label" parent="UI/Profile"]
+margin_right = 90.0
+margin_bottom = 12.0
+text = "Profile"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="gold" type="Label" parent="UI/Profile"]
+margin_left = 6.0
+margin_top = 18.0
+margin_right = 90.0
+margin_bottom = 30.0
+text = "130 G"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="hp" type="Label" parent="UI/Profile"]
+margin_left = 6.0
+margin_top = 36.0
+margin_right = 90.0
+margin_bottom = 48.0
+text = "HP : 60"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="mp" type="Label" parent="UI/Profile"]
+margin_left = 6.0
+margin_top = 48.0
+margin_right = 90.0
+margin_bottom = 60.0
+text = "MP : 13"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="atk" type="Label" parent="UI/Profile"]
+margin_left = 6.0
+margin_top = 66.0
+margin_right = 90.0
+margin_bottom = 78.0
+text = "Attack : 13"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="def" type="Label" parent="UI/Profile"]
+margin_left = 6.0
+margin_top = 78.0
+margin_right = 90.0
+margin_bottom = 90.0
+text = "Defense : 13"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="mgc" type="Label" parent="UI/Profile"]
+margin_left = 6.0
+margin_top = 90.0
+margin_right = 90.0
+margin_bottom = 102.0
+text = "Magic : 60"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="spell" type="Label" parent="UI/Profile"]
+margin_left = 6.0
+margin_top = 108.0
+margin_right = 90.0
+margin_bottom = 120.0
+text = "Spell : Nothing"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="spellInfo" type="Button" parent="UI/Profile"]
+margin_left = 72.0
+margin_top = 108.0
+margin_right = 84.0
+margin_bottom = 120.0
+theme = ExtResource( 10 )
+icon = ExtResource( 19 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Resume" type="Button" parent="UI/Profile"]
+margin_left = 24.0
+margin_top = 132.0
+margin_right = 66.0
+margin_bottom = 150.0
+theme = ExtResource( 10 )
+text = "Resume"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SpellInfo" type="Node2D" parent="UI"]
+visible = false
+script = ExtResource( 23 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="Screen1" type="Polygon2D" parent="UI/SpellInfo"]
+scale = Vector2( 1.02273, 0.266667 )
+color = Color( 0, 0, 0, 1 )
+polygon = PoolVector2Array( 0, 0, 88, 0, 88, 600, 40, 600, 0, 600 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Info" type="Label" parent="UI/SpellInfo"]
+margin_left = 3.0
+margin_top = 50.0
+margin_right = 78.0
+margin_bottom = 120.0
+text = "Deal X damage
+Apply 13 curse
+
+Curse : ???
+???
+???"
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Screen2" type="Polygon2D" parent="UI/SpellInfo"]
+color = Color( 0, 0, 0, 1 )
+invert_enable = true
+invert_border = 50.0
+polygon = PoolVector2Array( 0, 50, 80, 50, 80, 120, 0, 120 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Icon" type="Panel" parent="UI/SpellInfo"]
+margin_left = 5.0
+margin_top = 5.0
+margin_right = 25.0
+margin_bottom = 25.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Icon" type="Sprite" parent="UI/SpellInfo/Icon"]
+position = Vector2( 10, 10 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 20 )
+
+[node name="Spell" type="Label" parent="UI/SpellInfo"]
+margin_left = 30.0
+margin_top = 5.0
+margin_right = 90.0
+margin_bottom = 25.0
+custom_fonts/font = ExtResource( 21 )
+text = "Death"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="X" type="Label" parent="UI/SpellInfo"]
+margin_top = 30.0
+margin_right = 90.0
+margin_bottom = 40.0
+text = "(X : Player's magic)"
+align = 1
+valign = 1
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Scroll" type="VScrollBar" parent="UI/SpellInfo"]
+visible = false
+margin_left = 81.0
+margin_top = 50.0
+margin_right = 89.0
+margin_bottom = 120.0
+custom_styles/grabber_highlight = ExtResource( 26 )
+custom_styles/grabber = ExtResource( 24 )
+custom_styles/scroll_focus = ExtResource( 25 )
+custom_styles/scroll = ExtResource( 22 )
+custom_styles/grabber_pressed = ExtResource( 26 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Back" type="Button" parent="UI/SpellInfo"]
+margin_left = 20.0
+margin_top = 130.0
+margin_right = 70.0
+margin_bottom = 150.0
+theme = ExtResource( 10 )
+text = "Back"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+anims/Heal = SubResource( 125 )
+[connection signal="hp_change" from="Player" to="UI/Bars" method="_on_PlayerStats_hp_change"]
+[connection signal="mp_change" from="Player" to="UI/Bars" method="_on_Player_mp_change"]
+[connection signal="attack" from="Enemy" to="." method="_on_Enemy_attack"]
+[connection signal="burn" from="Enemy" to="Enemy" method="_on_burn"]
+[connection signal="hp_change" from="Enemy" to="UI/EnemyHP" method="_on_Enemy_hp_change"]
+[connection signal="poison" from="Enemy" to="Enemy" method="_on_poison"]
+[connection signal="regen" from="Enemy" to="Enemy" method="_on_regen"]
+[connection signal="burn" from="UI" to="." method="_on_burn"]
+[connection signal="damage" from="UI" to="." method="_on_damage"]
+[connection signal="freeze" from="UI" to="." method="_on_freeze"]
+[connection signal="heal" from="UI" to="." method="_on_heal"]
+[connection signal="poison" from="UI" to="." method="_on_poison"]
+[connection signal="rage" from="UI" to="." method="_on_rage"]
+[connection signal="regen" from="UI" to="." method="_on_regen"]
+[connection signal="selfdamage" from="UI" to="." method="_on_selfdamage"]
+[connection signal="stun" from="UI" to="." method="_on_stun"]
+[connection signal="weaken" from="UI" to="." method="_on_weaken"]
+[connection signal="mouse_entered" from="UI/Actions/Attack" to="UI/DescPanel/Desc" method="_on_Attack_mouse_entered"]
+[connection signal="mouse_exited" from="UI/Actions/Attack" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="pressed" from="UI/Actions/Attack" to="UI" method="_on_Button_pressed"]
+[connection signal="pressed" from="UI/Actions/Attack" to="UI" method="_on_Attack_pressed"]
+[connection signal="mouse_entered" from="UI/Actions/Defend" to="UI/DescPanel/Desc" method="_on_Defend_mouse_entered"]
+[connection signal="mouse_exited" from="UI/Actions/Defend" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="pressed" from="UI/Actions/Defend" to="UI" method="_on_Button_pressed"]
+[connection signal="pressed" from="UI/Actions/Defend" to="UI" method="_on_Defend_pressed"]
+[connection signal="mouse_entered" from="UI/Actions/Magic" to="UI/DescPanel/Desc" method="_on_Magic_mouse_entered"]
+[connection signal="mouse_exited" from="UI/Actions/Magic" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="pressed" from="UI/Actions/Magic" to="UI" method="_on_Button_pressed"]
+[connection signal="pressed" from="UI/Actions/Magic" to="UI" method="_on_Magic_pressed"]
+[connection signal="mouse_entered" from="UI/Box/Pause" to="UI/DescPanel/Desc" method="_on_Pause_mouse_entered"]
+[connection signal="mouse_exited" from="UI/Box/Pause" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="pressed" from="UI/Box/Pause" to="UI" method="_on_Pause_pressed"]
+[connection signal="mouse_entered" from="UI/Box/Settings" to="UI/DescPanel/Desc" method="_on_Settings_mouse_entered"]
+[connection signal="mouse_exited" from="UI/Box/Settings" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="pressed" from="UI/Box/Settings" to="UI" method="_on_Settings_pressed"]
+[connection signal="mouse_entered" from="UI/ProfileButton" to="UI/DescPanel/Desc" method="_on_Profile_mouse_entered"]
+[connection signal="mouse_exited" from="UI/ProfileButton" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="pressed" from="UI/ProfileButton" to="UI" method="_on_Profile_pressed"]
+[connection signal="mouse_entered" from="UI/Effects/Regen" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Enemy", "regen", false ]]
+[connection signal="mouse_exited" from="UI/Effects/Regen" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Effects/Burn" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Enemy", "burn", false ]]
+[connection signal="mouse_exited" from="UI/Effects/Burn" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Effects/Poison" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Enemy", "poison", true ]]
+[connection signal="mouse_exited" from="UI/Effects/Poison" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Effects/Stun" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Enemy", "stun", false ]]
+[connection signal="mouse_exited" from="UI/Effects/Stun" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Effects/Weak" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Enemy", "weaken", false ]]
+[connection signal="mouse_exited" from="UI/Effects/Weak" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Effects/Frozen" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Enemy", "frozen", false ]]
+[connection signal="mouse_entered" from="UI/Effects2/Shield" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Player", "def", false ]]
+[connection signal="mouse_exited" from="UI/Effects2/Shield" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Effects2/Regen" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Player", "regen", false ]]
+[connection signal="mouse_exited" from="UI/Effects2/Regen" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Effects2/Rage" to="UI/DescPanel/Desc" method="_on_Effect_mouse_entered" binds= [ "Player", "rage", false ]]
+[connection signal="mouse_exited" from="UI/Effects2/Rage" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Boosts/Attack" to="UI/DescPanel/Desc" method="_on_Boosts_mouse_entered" binds= [ "+", "atk_boost", "damage" ]]
+[connection signal="mouse_exited" from="UI/Boosts/Attack" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Boosts/Defense" to="UI/DescPanel/Desc" method="_on_Boosts_mouse_entered" binds= [ "-", "def_boost", "damage taken" ]]
+[connection signal="mouse_exited" from="UI/Boosts/Defense" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Boosts/HPRegen" to="UI/DescPanel/Desc" method="_on_Boosts_mouse_entered" binds= [ "", "hp_regen_boost", "HP regeneration" ]]
+[connection signal="mouse_exited" from="UI/Boosts/HPRegen" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="mouse_entered" from="UI/Boosts/MPRegen" to="UI/DescPanel/Desc" method="_on_Boosts_mouse_entered" binds= [ "", "mp_regen_boost", "MP regeneration" ]]
+[connection signal="mouse_exited" from="UI/Boosts/MPRegen" to="UI/DescPanel/Desc" method="_on_Button_mouse_exited"]
+[connection signal="pressed" from="UI/Victory/Victory" to="UI" method="_on_Victory_pressed"]
+[connection signal="pressed" from="UI/Victory/Shop" to="UI" method="_on_Shop_pressed"]
+[connection signal="pressed" from="UI/Defeat/Defeat" to="UI" method="_on_Defeat_pressed"]
+[connection signal="pressed" from="UI/Pause/Resume" to="UI" method="_on_Resume_pressed"]
+[connection signal="pressed" from="UI/Pause/Exit" to="UI" method="_on_Exit_pressed"]
+[connection signal="pressed" from="UI/Pause/Menu" to="UI" method="_on_Defeat_pressed"]
+[connection signal="pressed" from="UI/Settings/Resume" to="UI" method="_on_Resume_pressed"]
+[connection signal="pressed" from="UI/Settings/Speed" to="UI" method="_on_Speed_pressed"]
+[connection signal="value_changed" from="UI/Settings/MusicSlider" to="UI" method="_on_MusicSlider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/SFXSlider" to="UI" method="_on_SFXSlider_value_changed"]
+[connection signal="pressed" from="UI/Profile/spellInfo" to="UI/SpellInfo" method="_on_spellInfo_pressed"]
+[connection signal="pressed" from="UI/Profile/spellInfo" to="UI" method="_on_spellInfo_pressed"]
+[connection signal="pressed" from="UI/Profile/Resume" to="UI" method="_on_Resume_pressed"]
+[connection signal="value_changed" from="UI/SpellInfo/Scroll" to="UI/SpellInfo" method="_on_Scroll_value_changed"]
+[connection signal="pressed" from="UI/SpellInfo/Back" to="UI" method="_on_Back_pressed"]

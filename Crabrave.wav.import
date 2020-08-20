@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/Crabrave.wav-08de2af1f2ae4c92de4c7c1453445b73.sample"
+
+[deps]
+
+source_file="res://Crabrave.wav"
+dest_files=[ "res://.import/Crabrave.wav-08de2af1f2ae4c92de4c7c1453445b73.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=true
+compress/mode=0

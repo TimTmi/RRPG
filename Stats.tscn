@@ -1,0 +1,342 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Theme.tres" type="Theme" id=1]
+[ext_resource path="res://Stats.gd" type="Script" id=2]
+[ext_resource path="res://ButtonNormal.tres" type="StyleBox" id=3]
+[ext_resource path="res://Frame.tres" type="StyleBox" id=4]
+[ext_resource path="res://MP.tres" type="StyleBox" id=5]
+[ext_resource path="res://HP.tres" type="StyleBox" id=6]
+
+[node name="StatsUp" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="Screen" type="Polygon2D" parent="."]
+color = Color( 0, 0, 0, 1 )
+polygon = PoolVector2Array( 0, 0, 90, 0, 90, 160, 0, 160 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Panel" type="Panel" parent="."]
+margin_left = 1.0
+margin_right = 89.0
+margin_bottom = 90.0
+theme = ExtResource( 1 )
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Button" type="Button" parent="."]
+margin_left = 20.0
+margin_top = 130.0
+margin_right = 70.0
+margin_bottom = 150.0
+theme = ExtResource( 1 )
+text = "Upgrade"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ShopButton" type="Button" parent="."]
+visible = false
+margin_left = 20.0
+margin_top = 100.0
+margin_right = 70.0
+margin_bottom = 120.0
+theme = ExtResource( 1 )
+text = "Shop"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="StatsDisplay" type="Node2D" parent="."]
+
+[node name="HP" type="Node2D" parent="StatsDisplay"]
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Frame" type="Panel" parent="StatsDisplay/HP"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NewBar" type="Panel" parent="StatsDisplay/HP"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 77.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="OldBar" type="Panel" parent="StatsDisplay/HP"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 64.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Frame2" type="Panel" parent="StatsDisplay/HP"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="MP" type="Node2D" parent="StatsDisplay"]
+position = Vector2( 0, 18 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Frame" type="Panel" parent="StatsDisplay/MP"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NewBar" type="Panel" parent="StatsDisplay/MP"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 65.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="OldBar" type="Panel" parent="StatsDisplay/MP"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 65.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Frame2" type="Panel" parent="StatsDisplay/MP"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Attack" type="Node2D" parent="StatsDisplay"]
+position = Vector2( 0, 36 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Frame" type="Panel" parent="StatsDisplay/Attack"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NewBar" type="Panel" parent="StatsDisplay/Attack"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 67.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="OldBar" type="Panel" parent="StatsDisplay/Attack"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 67.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Frame2" type="Panel" parent="StatsDisplay/Attack"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Defense" type="Node2D" parent="StatsDisplay"]
+position = Vector2( 1, 54 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Frame" type="Panel" parent="StatsDisplay/Defense"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NewBar" type="Panel" parent="StatsDisplay/Defense"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 60.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="OldBar" type="Panel" parent="StatsDisplay/Defense"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 54.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Frame2" type="Panel" parent="StatsDisplay/Defense"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Magic" type="Node2D" parent="StatsDisplay"]
+position = Vector2( 0, 72 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Frame" type="Panel" parent="StatsDisplay/Magic"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NewBar" type="Panel" parent="StatsDisplay/Magic"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 84.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="OldBar" type="Panel" parent="StatsDisplay/Magic"]
+margin_left = 5.0
+margin_top = 10.0
+margin_right = 84.0
+margin_bottom = 14.0
+custom_styles/panel = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Frame2" type="Panel" parent="StatsDisplay/Magic"]
+margin_left = 4.0
+margin_top = 9.0
+margin_right = 86.0
+margin_bottom = 15.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="StatsLabel" type="Node2D" parent="."]
+
+[node name="HP" type="Label" parent="StatsLabel"]
+margin_left = 10.0
+margin_top = 1.0
+margin_right = 80.0
+margin_bottom = 10.0
+text = "HP : 72 (+13)"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="MP" type="Label" parent="StatsLabel"]
+margin_left = 10.0
+margin_top = 19.0
+margin_right = 80.0
+margin_bottom = 29.0
+text = "MP : 60"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Attack" type="Label" parent="StatsLabel"]
+margin_left = 10.0
+margin_top = 37.0
+margin_right = 80.0
+margin_bottom = 47.0
+text = "Attack : 62"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Defense" type="Label" parent="StatsLabel"]
+margin_left = 10.0
+margin_top = 55.0
+margin_right = 80.0
+margin_bottom = 65.0
+text = "Defense : 55 (+6)"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Magic" type="Label" parent="StatsLabel"]
+margin_left = 10.0
+margin_top = 72.0
+margin_right = 80.0
+margin_bottom = 82.0
+text = "Magic : 79"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+[connection signal="pressed" from="Button" to="." method="_on_Button_pressed"]
+[connection signal="pressed" from="ShopButton" to="." method="_on_ShopButton_pressed"]
